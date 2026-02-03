@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon-16x16.png">
+    <title>Můj projekt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Můj výukový web</h1>
+    <nav>
+        <a href="html.html">HTML</a>
+        <br>
+        <a href="#css">CSS</a>
+        <br>
+        <a href="sql.html">SQL</a>
+        <br>
+        <a href="#js">JavaScript</a>
+        <br>
+        <a href="php.html">PHP</a>
+    </nav>
+</header>
+
+
+<main>
+    <section id="sql">
+        <h2>Výukový program SQL:</h2>
+        <p><strong>SQL je standardní jazyk pro ukládání, manipulaci a načítání dat v databázích.</strong></p>
+        
+        <p>SELECT- extrahuje data z databáze</p>
+        <p>UPDATE- aktualizuje data v databázi</p>
+        <p>DELETE- maže data z databáze</p>
+        <p>INSERT INTO- vkládá nová data do databáze</p>
+        <p>CREATE DATABASE- vytvoří novou databázi</p>
+        <p>ALTER DATABASE- upravuje databázi</p>
+        <p>CREATE TABLE- vytvoří novou tabulku</p>
+        <p>ALTER TABLE- upravuje tabulku</p>
+        <p>DROP TABLE- smaže tabulku</p>
+        <p>CREATE INDEX- vytvoří index (vyhledávací klíč)</p>
+        <p>DROP INDEX- smaže index</p>
+    </section>
+
+    <section id="logicke-operatory">
+        <h2>Logické operátory SQL:</h2>
+        <p>ALL - TRUE, pokud všechny hodnoty poddotazu splňují podmínku</p>
+        <p>AND - TRUE if all the conditions separated by AND is TRUE</p>
+        <p>ANY - TRUE, pokud některá z hodnot poddotazu splňuje podmínku</p>
+        <p>BETWEEN - TRUE, pokud je operand v rozsahu porovnání</p>
+        <p>EXISTS - TRUE, pokud poddotaz vrátí jeden nebo více záznamů</p>
+        <p>IN - TRUE, pokud je operand roven jednomu z výrazů v seznamu</p>
+        <p>LIKE - TRUE, pokud operand odpovídá vzoru</p>
+        <p>NOT - Zobrazí záznam, pokud podmínka (podmínky) NENÍ PRAVDA</p>
+        <p>OR - TRUE, pokud je některá z podmínek oddělených operátorem OR TRUE</p>
+        <p>SOME - TRUE, pokud některá z hodnot poddotazu splňuje podmínku</p>
+    </section>
+
+    <section id="where">
+        <h2>Klauzule SQL WHERE:</h2>
+        <p><strong>Klauzule WHERE se používá k filtrování záznamů.</strong></p>
+        <p>Používá se k extrakci pouze těch záznamů, které splňují zadanou podmínku.</p>
+        
+        <h3>Příklad:</h3>
+        <p>Vyberte všechny zákazníky z Mexika:</p>
+        <p><code>SELECT * FROM Customers</code></p>
+        <p><code>WHERE Country='Mexico';</code></p>
+        
+        <h3>Syntax:</h3>
+        <p><code>SELECT column1, column2, ...</code></p>
+        <p><code>FROM table_name</code></p>
+        <p><code>WHERE condition;</code></p>
+        
+        <p><strong>Tato WHERE klauzule se nepoužívá pouze v SELECT příkazech, používá se také v UPDATE, DELETE, atd.!</strong></p>
+        
+        <h3>Operátory v klauzuli WHERE:</h3>
+        <p>= - equal</p>
+        <p>< - less than</p>
+        <p>> - more than</p>
+        <p><= - less or equal</p>
+        <p>>= - more or equal</p>
+        <p><> or != - not equal</p>
+        <p>BETWEEN - between a certain range</p>
+        <p>LIKE - search for a patern</p>
+        <p>IN - Zadání více možných hodnot pro sloupec</p>
+    </section>
+
+    <section id="insert">
+        <h2>Příkaz SQL INSERT INTO:</h2>
+        <p><strong>Příkaz INSERT INTO se používá k vložení nových záznamů do tabulky.</strong></p>
+        
+        <h3>Syntaxe:</h3>
+        <p>Prohlášení je možné napsat INSERT INTO dvěma způsoby:</p>
+        
+        <p>1. Zadejte názvy sloupců i hodnoty, které chcete vložit:</p>
+        <p><code>INSERT INTO table_name (column1, column2, column3, ...)</code></p>
+        <p><code>VALUES (value1, value2, value3, ...);</code></p>
+        
+        <p>2. Pokud přidáváte hodnoty pro všechny sloupce tabulky, nemusíte v SQL dotazu zadávat názvy sloupců. Ujistěte se však, že pořadí hodnot je stejné jako pořadí sloupců v tabulce.</p>
+        
+        <p>Syntaxe:</p>
+        <p><code>INSERT INTO table_name</code></p>
+        <p><code>VALUES (value1, value2, value3, ...);</code></p>
+        
+        <h3>Následující příkaz SQL vloží nový záznam do tabulky „Zákazníci“:</h3>
+        <p><strong>Příklad:</strong></p>
+        <p><code>INSERT INTO Customers (CustomerName, ContactName, Address, City, PostalCode, Country)</code></p>
+        <p><code>VALUES ('Cardinal', 'Tom B. Erichsen', 'Skagen 21', 'Stavanger', '4006', 'Norway');</code></p>
+        
+        <h3>Vkládat data pouze do určených sloupců:</h3>
+        <p>Je také možné vkládat data pouze do konkrétních sloupců.</p>
+        <p>Následující příkaz SQL vloží nový záznam, ale data vloží pouze do sloupců „CustomerName“, „City“ a „Country" (CustomerID se aktualizuje automaticky):</p>
+        
+        <p><strong>Příklad:</strong></p>
+        <p><code>INSERT INTO Customers (CustomerName, City, Country)</code></p>
+        <p><code>VALUES ('Cardinal', 'Stavanger', 'Norway');</code></p>
+        
+        <h3>Vložit více řádků:</h3>
+        <p>Je také možné vložit více řádků do jednoho příkazu.</p>
+        <p>Pro vložení více řádků dat používáme stejný INSERT INTO příkaz, ale s více hodnotami:</p>
+        
+        <p><strong>Příklad:</strong></p>
+        <p><code>INSERT INTO Customers (CustomerName, ContactName, Address, City, PostalCode, Country)</code></p>
+        <p><code>VALUES</code></p>
+        <p><code>('Cardinal', 'Tom B. Erichsen', 'Skagen 21', 'Stavanger', '4006', 'Norway'),</code></p>
+        <p><code>('Greasy Burger', 'Per Olsen', 'Gateveien 15', 'Sandnes', '4306', 'Norway'),</code></p>
+        <p><code>('Tasty Tee', 'Finn Egan', 'Streetroad 19B', 'Liverpool', 'L1 0AA', 'UK');</code></p>
+        <p>Ujistěte se, že jednotlivé sady hodnot oddělíte čárkou ,.</p>
+    </section>
+
+    <section id="create-database">
+        <h2>Příkaz SQL CREATE DATABASE</h2>
+        <p>Příkaz CREATE DATABASE se používá k vytvoření nové databáze SQL.</p>
+        
+        <h3>Syntax:</h3>
+        <p><code>CREATE DATABASE databasename;</code></p>
+        
+        <h3>Následující příkaz SQL vytvoří databázi s názvem „testDB"::</h3>
+        <p><strong>Příklad:</strong></p>
+        <p><code>CREATE DATABASE testDB;</code></p>
+    </section>
+
+    <section id="create-table">
+        <h2>Příkaz SQL CREATE TABLE</h2>
+        <p>Příkaz CREATE TABLE se používá k vytvoření nové tabulky v databázi.</p>
+        
+        <h3>Syntax:</h3>
+        <p><code>CREATE TABLE table_name (</code></p>
+        <p><code>	column1 datatype,</code></p>
+        <p><code>	column2 datatype,</code></p>
+        <p><code>	column3 datatype,</code></p>
+        <p><code>   ....</code></p>
+        <p><code>);</code></p>
+        
+        <p>Parametry sloupce určují názvy sloupců tabulky.</p>
+        <p>Parametr datatype určuje typ dat, která může sloupec obsahovat (např. varchar, integer, date atd.).</p>
+        
+        <h3>Příklad příkazu SQL CREATE TABLE:</h3>
+        <p>Následující příklad vytvoří tabulku s názvem „Osoby", která obsahuje pět sloupců: PersonID, LastName, FirstName, Address a City:</p>
+        
+        <p><strong>Příklad:</strong></p>
+        <p><code>CREATE TABLE Persons (</code></p>
+        <p><code>	PersonID int,</code></p>
+        <p><code>	LastName varchar(255),</code></p>
+        <p><code>	FirstName varchar(255),</code></p>
+        <p><code>	Address varchar(255),</code></p>
+        <p><code>	City varchar(255)</code></p>
+        <p><code>);</code></p>
+        
+        <p>Sloupec PersonID je typu int a bude obsahovat celé číslo.</p>
+        <p>Sloupce LastName, FirstName, Address a City jsou typu varchar a mohou obsahovat znaky. Maximální délka těchto polí je 255 znaků.</p>
+    </section>
+
+    <section id="unique">
+        <h2>UNIQUE omezení SQL:</h2>
+        <p><strong>Omezení UNIQUE zajišťuje, že všechny hodnoty ve sloupci jsou různé.</strong></p>
+        <p>Omezení , UNIQUE, a , PRIMARY KEY poskytují záruku jedinečnosti sloupce nebo sady sloupců.</p>
+        <p>Omezení PRIMARY KEY má automaticky UNIQUE omezení.</p>
+        <p>Můžete však mít mnoho UNIQUE omezení na tabulku, ale pouze jedno PRIMARY KEY omezení na tabulku.</p>
+    </section>
+
+    <section id="select-distinct">
+        <h2>Příkaz SQL SELECT DISTINCT</h2>
+        <p>Příkaz SELECT DISTINCT se používá k vrácení pouze odlišných (různých) hodnot.</p>
+        
+        <h3>Příklad:</h3>
+        <p>Vyberte všechny různé země z tabulky „Zákazníci":</p>
+        <p><code>SELECT DISTINCT Country FROM Customers;</code></p>
+        <p>Uvnitř tabulky sloupec často obsahuje mnoho duplicitních hodnot a někdy chcete zobrazit pouze seznam různých (odlišných) hodnot.</p>
+        
+        <h3>Syntax:</h3>
+        <p><code>SELECT DISTINCT column1, column2, ...</code></p>
+        <p><code>FROM table_name;</code></p>
+    </section>
+
+    <section id="agregacni-funkce">
+        <h2>Agregační funkce SQL</h2>
+        <p>Agregační funkce je funkce, která provádí výpočet s množinou hodnot a vrací jednu hodnotu.</p>
+        <p>Agregační funkce se často používají s klauzulí GROUP BYpříkazu SELECT . GROUP BYKlauzule rozděluje výslednou množinu do skupin hodnot a agregační funkci lze použít k vrácení jedné hodnoty pro každou skupinu.</p>
+        
+        <h3>Nejčastěji používané agregační funkce SQL jsou:</h3>
+        <p>MIN()- vrátí nejmenší hodnotu ve vybraném sloupci</p>
+        <p>MAX()- vrátí největší hodnotu ve vybraném sloupci</p>
+        <p>COUNT()- vrací počet řádků v sadě</p>
+        <p>SUM()- vrátí celkový součet číselného sloupce</p>
+        <p>AVG()- vrací průměrnou hodnotu číselného sloupce</p>
+        <p>Agregační funkce ignorují hodnoty null (s výjimkou COUNT(*)).</p>
+    </section>
+
+    <section id="klicova-slova">
+        <h2>Klíčová slova SQL:</h2>
+        <p><strong>ADD</strong> - Přidá sloupec do existující tabulky.</p>
+        <p><strong>ALL</strong> - Vrací hodnotu true, pokud všechny hodnoty poddotazu splňují podmínku.</p>
+        <p><strong>AND</strong> - Zahrnuje pouze řádky, kde jsou splněny obě podmínky.</p>
+        <p><strong>ANY</strong> - Vrací hodnotu true, pokud některá z hodnot poddotazu splňuje podmínku.</p>
+        <p><strong>CREATE</strong> - Vytvoří databázi, index, pohled, tabulku nebo proceduru.</p>
+        <p><strong>CREATE DATABASE</strong> - Vytvoří novou databázi SQL.</p>
+        <p><strong>CREATE TABLE</strong> - Vytvoří novou tabulku v databázi.</p>
+        <p><strong>DEFAULT</strong> - Omezení, které poskytuje výchozí hodnotu pro sloupec.</p>
+        <p><strong>DROP</strong> - Odstraní sloupec, omezení, databázi, index, tabulku nebo zobrazení.</p>
+        <p><strong>EXISTS</strong> - Testy existence libovolného záznamu v poddotazu.</p>
+        <p><strong>FROM</strong> - Určuje, ze které tabulky se mají vybrat nebo odstranit data.</p>
+        <p><strong>IN</strong> - Umožňuje zadat více hodnot v klauzuli WHERE.</p>
+        <p><strong>INNER JOIN</strong> - Vrátí řádky, které mají shodné hodnoty v obou tabulkách.</p>
+        <p><strong>INSERT INTO</strong> - Vloží nové řádky do tabulky.</p>
+        <p><strong>NOT NULL</strong> - Omezení, které vynucuje, aby sloupec nepřijímal hodnoty NULL.</p>
+        <p><strong>PRIMARY KEY</strong> - Omezení, které jednoznačně identifikuje každý záznam v databázové tabulce</p>
+        <p><strong>SELECT</strong> - Vybírá data z databáze.</p>
+        <p><strong>SELECT DISTINCT</strong> - Vybere pouze odlišné (různé) hodnoty.</p>
+        <p><strong>VALUES</strong> - Určuje hodnoty příkazu INSERT INTO.</p>
+        <p><strong>WHERE</strong> - Filtruje sadu výsledků tak, aby zahrnovala pouze záznamy, které splňují zadanou podmínku.</p>
+    </section>
+
+    <section id="mysql-funkce">
+        <h2>Funkce MySQL:</h2>
+        <p><strong>MySQL má mnoho vestavěných funkcí.</strong></p>
+        <p>Tato reference obsahuje řetězcové, číselné, datové a některé pokročilé funkce v MySQL.</p>
+        
+        <p><strong>FIELD</strong> : Vrátí indexovou pozici hodnoty v seznamu hodnot.</p>
+        <p><strong>INSERT</strong>: Vloží řetězec do řetězce na zadanou pozici a pro určitý počet znaků.</p>
+        <p><strong>IF</strong>: Vrátí hodnotu, pokud je podmínka TRUE, nebo jinou hodnotu, pokud je podmínka FALSE.</p>
+        <p><strong>COUNT</strong>: Vrátí počet záznamů vrácených výběrovým dotazem.</p>
+    </section>
+
+    <section id="reference">
+        <h2>Stručný referenční průvodce SQL</h2>
+        
+        <h3>SQL Statement:</h3>
+        
+        <h3>Syntax:</h3>
+        
+        <h3>AND / OR:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> condition
+<span class="sql-operator">AND</span>|<span class="sql-operator">OR</span> condition</code></pre>
+        
+        <h3>ALTER TABLE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">ALTER TABLE</span> table_name
+<span class="sql-keyword">ADD</span> column_name datatype</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">ALTER TABLE</span> table_name
+<span class="sql-keyword">DROP COLUMN</span> column_name</code></pre>
+        
+        <h3>AS: (alias)</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name <span class="sql-operator">AS</span> column_alias
+<span class="sql-keyword">FROM</span> table_name</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name
+<span class="sql-keyword">FROM</span> table_name  <span class="sql-operator">AS</span> table_alias</code></pre>
+        
+        <h3>BETWEEN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> column_name
+<span class="sql-keyword">BETWEEN</span> value1 <span class="sql-operator">AND</span> value2</code></pre>
+        
+        <h3>CREATE DATABASE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">CREATE DATABASE</span> database_name</code></pre>
+        
+        <h3>CREATE TABLE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">CREATE TABLE</span> table_name
+(
+column_name1 data_type,
+column_name2 data_type,
+column_name3 data_type,
+...
+)</code></pre>
+        
+        <h3>CREATE INDEX:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">CREATE INDEX</span> index_name
+<span class="sql-keyword">ON</span> table_name (column_name)</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">CREATE UNIQUE INDEX</span> index_name
+<span class="sql-keyword">ON</span> table_name (column_name)</code></pre>
+        
+        <h3>CREATE VIEW:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">CREATE VIEW</span> view_name <span class="sql-operator">AS</span>
+<span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> condition</code></pre>
+        
+        <h3>DELETE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">DELETE FROM</span> table_name
+<span class="sql-keyword">WHERE</span> some_column=some_value</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">DELETE FROM</span> table_name</code></pre>
+        <p><strong class="sql-warning">(Note: Deletes the entire table!!)</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">DELETE</span> * <span class="sql-keyword">FROM</span> table_name</code></pre>
+        <p><strong class="sql-warning">(Note: Deletes the entire table!!)</strong></p>
+        
+        <h3>DROP DATABASE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">DROP DATABASE</span> database_name</code></pre>
+        
+        <h3>IN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> column_name
+<span class="sql-keyword">IN</span> (value1,value2,..)</code></pre>
+        
+        <h3>INSERT INTO:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">INSERT INTO</span> table_name
+<span class="sql-keyword">VALUES</span> (value1, value2, value3,....)</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">INSERT INTO</span> table_name
+(column1, column2, column3,...)
+<span class="sql-keyword">VALUES</span> (value1, value2, value3,....)</code></pre>
+        
+        <h3>INNER JOIN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name1
+<span class="sql-keyword">INNER JOIN</span> table_name2
+<span class="sql-keyword">ON</span> table_name1.column_name=table_name2.column_name</code></pre>
+        
+        <h3>LEFT JOIN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name1
+<span class="sql-keyword">LEFT JOIN</span> table_name2
+<span class="sql-keyword">ON</span> table_name1.column_name=table_name2.column_name</code></pre>
+        
+        <h3>RIGHT JOIN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name1
+<span class="sql-keyword">RIGHT JOIN</span> table_name2
+<span class="sql-keyword">ON</span> table_name1.column_name=table_name2.column_name</code></pre>
+        
+        <h3>FULL JOIN:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name1
+<span class="sql-keyword">FULL JOIN</span> table_name2
+<span class="sql-keyword">ON</span> table_name1.column_name=table_name2.column_name</code></pre>
+        
+        <h3>LIKE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> column_name <span class="sql-operator">LIKE</span> pattern</code></pre>
+        
+        <h3>ORDER BY:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">ORDER BY</span> column_name [ASC|DESC]</code></pre>
+        
+        <h3>SELECT:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name</code></pre>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span>* <span class="sql-keyword">SELECT</span>*
+<span class="sql-keyword">FROM</span> table_name</code></pre>
+        
+        <h3>SELECT DISTINCT:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT DISTINCT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name</code></pre>
+        
+        <h3>SELECT INTO:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">INTO</span> new_table_name [IN externaldatabase]
+<span class="sql-keyword">FROM</span> old_table_name</code></pre>
+        <p><strong>or</strong></p>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">INTO</span> new_table_name [IN externaldatabase]
+<span class="sql-keyword">FROM</span> old_table_name</code></pre>
+        
+        <h3>SELECT TOP:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT TOP</span> number|percent column_name(s)
+<span class="sql-keyword">FROM</span> table_name</code></pre>
+        
+        <h3>UPDATE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">UPDATE</span> table_name
+<span class="sql-keyword">SET</span> column1=value, column2=value,...
+<span class="sql-keyword">WHERE</span> some_column=some_value</code></pre>
+        
+        <h3>WHERE:</h3>
+        <pre><code class="sql-code"><span class="sql-keyword">SELECT</span> column_name(s)
+<span class="sql-keyword">FROM</span> table_name
+<span class="sql-keyword">WHERE</span> column_name operator value</code></pre>
+    </section>
+</main>
+
+<footer>
+    <p>Design by Ann Kolařova</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

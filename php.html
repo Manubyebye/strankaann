@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon-16x16.png">
+    <title>PHP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PHP</h1>
+ <nav>
+        <a href="html.html">HTML</a>
+        <br>
+        <a href="#css">CSS</a>
+        <br>
+        <a href="sql.html">SQL</a>
+        <br>
+        <a href="#js">JavaScript</a>
+        <br>
+        <a href="php.html">PHP</a>
+</nav>
+</header>
+
+<main>
+    <section id="what-is-php">
+        <h2>PHP</h2>
+        <p><strong class="php-highlight">PHP je zkratka pro „PHP: Hypertext Preprocessor“ (předprocesor hypertextu).</strong></p>
+        <p>PHP je široce používaný <strong>serverový skriptovací jazyk</strong> s otevřeným zdrojovým kódem.</p>
+        <p>PHP skripty se spouštějí na serveru.</p>
+        
+        <div class="info-box">
+            <h3>Co umí PHP?</h3>
+            <ul>
+                <li><span class="check">✓</span> PHP dokáže generovat dynamický obsah stránky</li>
+                <li><span class="check">✓</span> PHP umí vytvářet, otevírat, číst, zapisovat, mazat a zavírat soubory na serveru.</li>
+                <li><span class="check">✓</span> PHP umí shromažďovat data z formulářů</li>
+                <li><span class="check">✓</span> PHP umí odesílat a přijímat soubory cookie</li>
+                <li><span class="check">✓</span> PHP umí přidávat, mazat a upravovat data v databázi</li>
+                <li><span class="check">✓</span> PHP lze použít k řízení přístupu uživatelů</li>
+                <li><span class="check">✓</span> PHP umí šifrovat data</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="variables">
+        <h2>Proměnné v PHP</h2>
+        <p>Proměnné jsou „kontejnery“ pro ukládání informací.</p>
+        <p>Proměnná může mít krátký název (například <code>$x</code> a <code>$y</code>) nebo výstižnější název (<code>$age</code>, <code>$carname</code>, <code>$total_volume</code>).</p>
+        
+        <div class="rules-box">
+            <h3>Pravidla pro proměnné PHP:</h3>
+            <ul>
+                <li><span class="rule">→</span> Proměnná musí začínat znaménkem <code>$</code>, za nímž následuje název proměnné.</li>
+                <li><span class="rule">→</span> Název proměnné musí začínat písmenem nebo znakem podtržítka.</li>
+                <li><span class="rule">→</span> Název proměnné nemůže začínat číslicí</li>
+                <li><span class="rule">→</span> Název proměnné může obsahovat pouze alfanumerické znaky a podtržítka (A-z, 0-9 a _).</li>
+                <li><span class="rule">→</span> Názvy proměnných rozlišují velká a malá písmena (<code>$age</code> a <code>$AGE</code> jsou dvě různé proměnné)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="output">
+        <h2>Výstup proměnných</h2>
+        <p>Klíčové slovo PHP <code>echo</code> se často používá k výstupu dat na obrazovku.</p>
+        
+        <div class="example-box">
+            <h3>Výpis textu a hodnoty proměnné:</h3>
+            <p><strong>Příklad 1:</strong></p>
+            <pre><code>$txt = "W3Schools.com";
+echo "I love $txt!";</code></pre>
+            
+            <p><strong>Příklad 2:</strong></p>
+            <pre><code>$txt = "W3Schools.com";
+echo 'I love ' . $txt . '!';</code></pre>
+            
+            <p><strong>Výpis součtu dvou proměnných:</strong></p>
+            <pre><code>$x = 5;
+$y = 4;
+echo $x + $y;</code></pre>
+        </div>
+        
+        <h3>PHP echo a print</h3>
+        <p>V PHP existují dva základní způsoby, jak zobrazit data na obrazovku: <code>echo</code> a <code>print</code>.</p>
+        
+        <div class="comparison-box">
+            <h4>Rozdíly:</h4>
+            <ul>
+                <li><code>echo</code> nemá žádnou návratovou hodnotu, zatímco <code>print</code> má návratovou hodnotu 1</li>
+                <li><code>echo</code> může přijímat více parametrů, zatímco <code>print</code> může přijímat pouze jeden argument</li>
+                <li><code>echo</code> je o něco rychlejší než <code>print</code></li>
+            </ul>
+            
+            <p><strong>Příklad s echo:</strong></p>
+            <pre><code>echo "&lt;h2&gt;PHP is Fun!&lt;/h2&gt;";
+echo "Hello world!&lt;br&gt;";
+echo "I'm about to learn PHP!&lt;br&gt;";
+echo "This ", "string ", "was ", "made ", "with multiple parameters.";</code></pre>
+        </div>
+        
+        <div class="example-box">
+            <h3>Výstupní proměnné:</h3>
+            <pre><code>$txt1 = "Learn PHP";
+$txt2 = "W3Schools.com";
+
+echo "&lt;h2&gt;$txt1&lt;/h2&gt;";
+echo "&lt;p&gt;Study PHP at $txt2&lt;/p&gt;";</code></pre>
+        </div>
+        
+        <div class="quote-box">
+            <h3>Jednoduché nebo dvojité uvozovky?</h3>
+            <p>Při použití dvojitých uvozovek lze do řetězce vkládat proměnné přímo.</p>
+            <p>Při použití jednoduchých uvozovek je nutné proměnné vkládat pomocí operátoru <code>.</code> (tečka):</p>
+            <pre><code>$txt1 = "Learn PHP";
+$txt2 = "W3Schools.com";
+
+echo '&lt;h2&gt;' . $txt1 . '&lt;/h2&gt;';
+echo '&lt;p&gt;Study PHP at ' . $txt2 . '&lt;/p&gt;';</code></pre>
+        </div>
+    </section>
+
+    <section id="data-types">
+        <h2>Proměnné a datové typy v PHP</h2>
+        <p>V PHP závisí datový typ na hodnotě proměnné.</p>
+        
+        <div class="example-box">
+            <p><strong>Příklad:</strong></p>
+            <pre><code>$x = 5;      // $x is an integer
+$y = "John"; // $y is a string
+echo $x;
+echo $y;</code></pre>
+        </div>
+        
+        <div class="types-grid">
+            <h3>PHP podporuje následující datové typy:</h3>
+            <div class="grid-container">
+                <div class="type-item">
+                    <span class="type-name">string</span>
+                    <span class="type-desc">řetězec (textové hodnoty)</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">int</span>
+                    <span class="type-desc">celá čísla</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">float</span>
+                    <span class="type-desc">desetinná čísla</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">bool</span>
+                    <span class="type-desc">true nebo false</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">array</span>
+                    <span class="type-desc">pole (více hodnot)</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">object</span>
+                    <span class="type-desc">ukládá data jako objekty</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-name">null</span>
+                    <span class="type-desc">prázdná proměnná</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <h3>Použití var_dump() pro získání datového typu</h3>
+            <p>Chcete-li získat datový typ a hodnotu proměnné, použijte funkci <code>var_dump()</code></p>
+            <pre><code>var_dump(5);
+var_dump("John");
+var_dump(3.14);
+var_dump(true);
+var_dump([2, 3, 56]);
+var_dump(NULL);</code></pre>
+        </div>
+        
+        <div class="tip-box">
+            <h3>Přiřadit více hodnot:</h3>
+            <p>Stejnou hodnotu můžete přiřadit více proměnným v jednom řádku:</p>
+            <pre><code>// Všechny tři proměnné získají hodnotu "Ovoce":
+$x = $y = $z = "Fruit";</code></pre>
+        </div>
+    </section>
+
+    <section id="conditional">
+        <h2>Podmíněné příkazy v PHP</h2>
+        <p>Podmíněné příkazy se používají k provedení různých akcí na základě různých podmínek.</p>
+        
+        <div class="condition-types">
+            <h3>V PHP máme následující podmíněné příkazy:</h3>
+            <ul>
+                <li><code>if</code> - provede nějaký kód, pokud je splněna jedna podmínka</li>
+                <li><code>if...else</code> - provede část kódu, pokud je podmínka pravdivá, a další kód, pokud je podmínka nepravdivá</li>
+                <li><code>if...elseif...else</code> - spouští různé kódy pro více než dvě podmínky</li>
+                <li><code>switch</code> - vybere jeden z mnoha bloků kódu, který má být proveden</li>
+            </ul>
+        </div>
+        
+        <div class="example-box">
+            <h3>PHP - Příkaz if:</h3>
+            <p>Příkaz <code>if</code> provede nějaký kód, pouze pokud je zadaná podmínka pravdivá.</p>
+            <pre><code>if (condition) {
+  // code to be executed if condition is true;
+}</code></pre>
+        </div>
+    </section>
+
+    <section id="arrays">
+        <h2>Pole v PHP</h2>
+        
+        <div class="array-types">
+            <h3>Typy polí v PHP:</h3>
+            <ul>
+                <li><strong class="array-type">Indexovaná pole</strong> - Pole s číselným indexem</li>
+                <li><strong class="array-type">Asociativní pole</strong> - Pole s pojmenovanými klíči</li>
+                <li><strong class="array-type">Vícerozměrná pole</strong> - Pole obsahující jedno nebo více polí</li>
+            </ul>
+        </div>
+        
+        <div class="example-box">
+            <p><strong>Příklad pole s různými datovými typy:</strong></p>
+            <pre><code>$myArr = array("Volvo", 15, ["apples", "bananas"]);</code></pre>
+        </div>
+        
+        <div class="example-box">
+            <h3>Funkce pro práci s polemi</h3>
+            <p>Funkce <code>count()</code> pro počítání položek pole:</p>
+            <pre><code>$cars = array("Volvo", "BMW", "Toyota");
+echo count($cars);</code></pre>
+        </div>
+        
+        <div class="example-box">
+            <h3>Asociativní pole v PHP:</h3>
+            <p>Asociativní pole používají pojmenované klíče místo číselných indexů.</p>
+            <pre><code>$car = array("brand"=>"Ford", "model"=>"Mustang", "year"=>1964);
+var_dump($car);</code></pre>
+            
+            <p><strong>Zobrazit model vozu:</strong></p>
+            <pre><code>echo $car["model"];</code></pre>
+        </div>
+        
+        <div class="example-box">
+            <h3>Procházení asociativního pole:</h3>
+            <p>Pro procházení a výpis všech hodnot asociativního pole použijte smyčku <code>foreach</code>:</p>
+            <pre><code>$car = array("brand"=>"Ford", "model"=>"Mustang", "year"=>1964);
+foreach ($car as $x => $y) {
+  echo "$x: $y &lt;br&gt;";
+}</code></pre>
+        </div>
+        
+        <div class="example-box">
+            <h3>Vytváření polí v PHP:</h3>
+            <p>V PHP se funkce <code>array()</code> používá k vytvoření pole.</p>
+            <pre><code>$cars = array("Volvo", "BMW", "Toyota");</code></pre>
+            
+            <p><strong>Vytvořte pole se závorkami []:</strong></p>
+            <pre><code>$cars = ["Volvo", "BMW", "Toyota"];</code></pre>
+            
+            <p><strong>Deklarace na více řádcích:</strong></p>
+            <pre><code>$cars = [
+  "Volvo",
+  "BMW",
+  "Toyota"
+];</code></pre>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Design by Ann Kolařova</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

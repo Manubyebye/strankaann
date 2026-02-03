@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon-16x16.png">
+    <title>Můj výukový web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Můj výukový web</h1>
+    <nav>
+        <a href="html.html">HTML</a>
+        <br>
+        <a href="#css">CSS</a>
+        <br>
+        <a href="sql.html">SQL</a>
+        <br>
+        <a href="#js">JavaScript</a>
+        <br>
+        <a href="php.html">PHP</a>
+    </nav>
+</header>
+
+<main>
+    <section id="html">
+        <h2 href="HTML_odkazy.html">HTML odkazy</a>
+        <br>
+        <br>
+        <p><strong>Externí odkaz→</strong></p>
+        <br>   
+        <p><code>&lt;a href="https://www.youtube.com/"&gt;Youtube&lt;/a&gt;</code></p>
+        <br>    
+        <p>ukazuje: www.youtube.com</p>
+        <br>
+        <p><strong>Interní odkaz→</strong></p>
+        <p><code>&lt;a href="Kontakty.html"&gt;Kontakty&lt;/a&gt;</code></p>
+        <p><code>&lt;img src="android-chrome-192x192.png" alt=""&gt;</code></p>
+        
+        <h3>Shrnutí kapitoly:</h3>
+        <ul>
+            <li>Použití <code>&lt;a&gt;</code> prvku k definování odkazu.</li>
+            <li>Použijte <code>href</code> atribut k definování adresy odkazu.</li>
+            <li>Použijte <code>target</code> atribut k definování, kde se má otevřít odkazovaný dokument.</li>
+            <li>Použijte <code>&lt;img&gt;</code> element (uvnitř <code>&lt;a&gt;</code>) pro použití obrázku jako odkazu.</li>
+            <li>Použijte <code>mailto:</code> schéma uvnitř <code>href</code> atributu k vytvoření odkazu, který otevře e-mailový program uživatele.</li>
+        </ul>
+    </section>
+    
+    <section id="seznamy">
+        <h2>HTML Seznamy</h2>
+        
+        <h3>Neuspořádaný seznam HTML</h3>
+        <p>Neuspořádaný seznam začíná tagem <code>&lt;ul&gt;</code>. Každá položka seznamu začíná tagem <code>&lt;li&gt;</code>.</p>
+        <p><strong>Příklad:</strong></p>
+        <pre><code>&lt;ul&gt;
+  &lt;li&gt;Coffee&lt;/li&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        
+        <h3>Seřazený HTML seznam</h3>
+        <p>Seřazený seznam začíná tagem <code>&lt;ol&gt;</code>. Každá položka seznamu začíná tagem <code>&lt;li&gt;</code>.</p>
+        <p><strong>Příklad:</strong></p>
+        <pre><code>&lt;ol&gt;
+  &lt;li&gt;Coffee&lt;/li&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+    </section>
+    
+    <section id="div">
+        <h2>HTML element Div</h2>
+        <p>Prvek <code>&lt;div&gt;</code> nemá žádné povinné atributy, ale <code>style</code>, <code>class</code> a <code>id</code> jsou běžné.</p>
+        
+        <h3>Příklad:</h3>
+        <p>Element <code>&lt;div&gt;</code> s HTML elementy:</p>
+        <pre><code>&lt;div&gt;
+  &lt;h2&gt;London&lt;/h2&gt;
+  &lt;p&gt;London is the capital city of England.&lt;/p&gt;
+  &lt;p&gt;London has over 9 million inhabitants.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <h3>Více prvků &lt;div&gt;</h3>
+        <p><strong>Příklad:</strong></p>
+        <pre><code>&lt;div&gt;
+  &lt;h2&gt;London&lt;/h2&gt;
+  &lt;p&gt;London is the capital city of England.&lt;/p&gt;
+  &lt;p&gt;London has over 9 million inhabitants.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;h2&gt;Oslo&lt;/h2&gt;
+  &lt;p&gt;Oslo is the capital city of Norway.&lt;/p&gt;
+  &lt;p&gt;Oslo has over 700,000 inhabitants.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+</main>
+
+<footer>
+    <p>Design by Ann Kolařova</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
